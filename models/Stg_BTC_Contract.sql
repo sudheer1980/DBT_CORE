@@ -1,0 +1,7 @@
+{{ config(materialized='table') }}
+
+SELECT
+    CAST(HASH_KEY AS VARCHAR) as HASH_KEY,
+    CAST(BLOCK_TIMESTAMP AS TIMESTAMP_NTZ) AS BLOCK_TIMESTAMP,
+    CAST(INPUT_VALUE AS NUMBER(38,8)) AS VALUE
+FROM {{ ref('Stg_BTC_Incremtnal_Merge') }}

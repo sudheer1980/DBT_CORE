@@ -8,3 +8,16 @@ models:
         tests:
           - unique 
           - not_null
+  - name: Stg_BTC_Contract
+    config:
+      contract: 
+        enforced: true 
+    columns:
+      - name: HASH_KEY
+        data_type: varchar 
+        constraints:
+          - type: not_null
+      - name: BLOCK_TIMESTAMP
+        data_type: timestamp_ntz
+      - name: value 
+        data_type: number  
